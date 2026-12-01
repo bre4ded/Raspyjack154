@@ -1,11 +1,11 @@
-1) wget https://cdn.static.spotpear.com/uploads/download/diver/gm154/lcd154.dtbo
-   cp lcd154.dtbo /boot/overlays/
+#1) wget https://cdn.static.spotpear.com/uploads/download/diver/gm154/lcd154.dtbo
+#   cp lcd154.dtbo /boot/overlays/
 
-2) sudo cp /root/Raspyjack/config.txt /boot/firmware/
+#2) sudo cp /root/Raspyjack/config.txt /boot/firmware/
 
-3) reboot
+#3) reboot
 
-4) change config pin payloads...terminal
+#4) change config pin payloads...terminal
 
 python3 - <<'EOF'
 import os, re, glob
