@@ -136,34 +136,59 @@ else:
     # ===================================================================
     # Standard Raspberry Pi: SPI + GPIO for Waveshare HAT displays
     # ===================================================================
-    import spidev
-    import RPi.GPIO as GPIO
+    import mmap
+    import struct
 
     LCD_RST_PIN = 27
-    LCD_DC_PIN = 25
+    LCD_DC_PIN = 24
     LCD_CS_PIN = 8
     LCD_BL_PIN = 24
 
-    SPI = spidev.SpiDev(0, 0)
+    FB_DEVICE = "/dev/fb1"
+    FB_WIDTH  = 240
+    FB_HEIGHT = 240
+    FB_BPP    = 16
+    FB_SIZE   = FB_WIDTH * FB_HEIGHT * (FB_BPP // 8)
+
+    _fb_fd   = None
+    _fb_mmap = None
+
+    class _SpiStub:
+        max_speed_hz = 0
+        mode = 0
+        def writebytes(self, data):
+            pass
+
+    SPI = _SpiStub()
+
+    def _open_fb():
+        global _fb_fd, _fb_mmap
+        if _fb_mmap is not None:
+            return _fb_mmap
+        _fb_fd   = os.open(FB_DEVICE, os.O_RDWR)
+        _fb_mmap = mmap.mmap(_fb_fd, FB_SIZE, mmap.MAP_SHARED,
+                             mmap.PROT_WRITE | mmap.PROT_READ)
+        return _fb_mmap
+
+    def fb_write(data: bytes):
+        fb = _open_fb()
+        fb.seek(0)
+        fb.write(data[:FB_SIZE])
 
     def epd_digital_write(pin, value):
-        GPIO.output(pin, value)
+        pass
 
     def Driver_Delay_ms(xms):
         time.sleep(xms / 1000.0)
 
     def SPI_Write_Byte(data):
-        SPI.writebytes(data)
+        pass
 
     def GPIO_Init():
-        GPIO.setmode(GPIO.BCM)
+        import RPi.GPIO as GPIO
+	GPIO.setmode(GPIO.BCM)
         GPIO.setwarnings(False)
-        GPIO.setup(LCD_RST_PIN, GPIO.OUT)
-        GPIO.setup(LCD_DC_PIN, GPIO.OUT)
-        GPIO.setup(LCD_CS_PIN, GPIO.OUT)
-        GPIO.setup(LCD_BL_PIN, GPIO.OUT)
-        SPI.max_speed_hz = 9000000
-        SPI.mode = 0b00
+	_open_fb()
         return 0
 
 ### END OF FILE ###
