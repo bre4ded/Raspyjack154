@@ -1044,10 +1044,10 @@ def _write_config_atomic(data: dict) -> None:
 _flip_enabled = False  # screen + controls flipped 180 degrees
 
 _ORIGINAL_PINS = {
-    "KEY_UP_PIN": 6, "KEY_DOWN_PIN": 19,
-    "KEY_LEFT_PIN": 5, "KEY_RIGHT_PIN": 26,
-    "KEY_PRESS_PIN": 13, "KEY1_PIN": 21,
-    "KEY2_PIN": 20, "KEY3_PIN": 16,
+    "KEY_UP_PIN": 5, "KEY_DOWN_PIN": 16,
+    "KEY_LEFT_PIN": 13, "KEY_RIGHT_PIN": 6,
+    "KEY_PRESS_PIN": 3, "KEY1_PIN": 21,
+    "KEY2_PIN": 20, "KEY3_PIN": 26,
 }
 
 def SaveConfig() -> None:
@@ -5347,14 +5347,14 @@ font = text_font  # Keep backward compatibility
 
 ### Defining PINS, threads, loading JSON ###
 PINS = {
-    "KEY_UP_PIN": 6,
-    "KEY_DOWN_PIN": 19,
-    "KEY_LEFT_PIN": 5,
-    "KEY_RIGHT_PIN": 26,
-    "KEY_PRESS_PIN": 13,
+    "KEY_UP_PIN": 5,
+    "KEY_DOWN_PIN": 16,
+    "KEY_LEFT_PIN": 13,
+    "KEY_RIGHT_PIN": 6,
+    "KEY_PRESS_PIN": 3,
     "KEY1_PIN": 21,
     "KEY2_PIN": 20,
-    "KEY3_PIN": 16
+    "KEY3_PIN": 26
 }
 LoadConfig()
 m = DisposableMenu()
