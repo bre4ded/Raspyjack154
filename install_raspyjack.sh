@@ -133,9 +133,9 @@ data = {
         "SCREENSAVER_GIF": "/root/Raspyjack/img/screensaver/default.gif"
     },
     "PINS": {
-        "KEY1_PIN": 21, "KEY2_PIN": 20, "KEY3_PIN": 16,
-        "KEY_DOWN_PIN": 19, "KEY_LEFT_PIN": 5,
-        "KEY_PRESS_PIN": 13, "KEY_RIGHT_PIN": 26, "KEY_UP_PIN": 6
+        "KEY1_PIN": 21, "KEY2_PIN": 20, "KEY3_PIN": 26,
+        "KEY_DOWN_PIN": 16, "KEY_LEFT_PIN": 13,
+        "KEY_PRESS_PIN": 3, "KEY_RIGHT_PIN": 6, "KEY_UP_PIN": 5
     }
 }
 with open("/root/Raspyjack/gui_conf.json", "w") as f:
