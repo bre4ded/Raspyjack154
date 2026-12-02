@@ -21,7 +21,7 @@ def _load_pins():
     _map = {"KEY_UP_PIN":"UP","KEY_DOWN_PIN":"DOWN","KEY_LEFT_PIN":"LEFT",
             "KEY_RIGHT_PIN":"RIGHT","KEY_PRESS_PIN":"OK",
             "KEY1_PIN":"KEY1","KEY2_PIN":"KEY2","KEY3_PIN":"KEY3"}
-    _def = {"UP":6,"DOWN":19,"LEFT":5,"RIGHT":26,"OK":13,"KEY1":21,"KEY2":20,"KEY3":16}
+    _def = {"UP":5,"DOWN":16,"LEFT":13,"RIGHT":6,"OK":3,"KEY1":21,"KEY2":20,"KEY3":26}
     for _p in ["/root/Raspyjack/gui_conf.json"]:
         try:
             with open(_p) as _f:
