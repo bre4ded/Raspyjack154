@@ -18,8 +18,8 @@ def load_pins():
         "KEY3_PIN":      "KEY3",
     }
     defaults = {
-        "UP": 6, "DOWN": 19, "LEFT": 5, "RIGHT": 26,
-        "OK": 13, "KEY1": 21, "KEY2": 20, "KEY3": 16,
+        "UP": 5, "DOWN": 16, "LEFT": 13, "RIGHT": 6,
+        "OK": 3, "KEY1": 21, "KEY2": 20, "KEY3": 26,
     }
     for path in [
         "/root/Raspyjack/gui_conf.json",
