@@ -18,14 +18,14 @@ LOW = 0
 
 # Map GPIO pin numbers -> Raspyjack button names
 _PIN_TO_BUTTON = {
-    6:  'KEY_UP_PIN',
-    19: 'KEY_DOWN_PIN',
-    5:  'KEY_LEFT_PIN',
-    26: 'KEY_RIGHT_PIN',
-    13: 'KEY_PRESS_PIN',
+    5:  'KEY_UP_PIN',
+    16: 'KEY_DOWN_PIN',
+    13:  'KEY_LEFT_PIN',
+    6: 'KEY_RIGHT_PIN',
+    3: 'KEY_PRESS_PIN',
     21: 'KEY1_PIN',
     20: 'KEY2_PIN',
-    16: 'KEY3_PIN',
+    26: 'KEY3_PIN',
 }
 
 
